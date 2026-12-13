@@ -1,0 +1,4 @@
+-r requirements.txt
+# Install a suitable PyTorch build for your CPU/CUDA environment separately.
+transformers>=4.51,<6
+accelerate>=1.0,<2

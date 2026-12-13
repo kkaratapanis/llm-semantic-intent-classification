@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.ipynb_checkpoints/
+work/
+replay/
+data/
+cache/
+*.npz
+*.jsonl
+*.safetensors
+*.pt
+*.pth
+*.bin
+.env

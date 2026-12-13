@@ -1,0 +1,13 @@
+seed,shots,n_test,exact_normalized_trial_train_overlap,exact_normalized_official_train_overlap,test_duplicates_beyond_first
+42,5,3080,0,7,1
+42,10,3080,1,7,1
+42,20,3080,2,7,1
+42,30,3080,2,7,1
+43,5,3080,0,7,1
+43,10,3080,2,7,1
+43,20,3080,3,7,1
+43,30,3080,3,7,1
+44,5,3080,1,7,1
+44,10,3080,4,7,1
+44,20,3080,4,7,1
+44,30,3080,4,7,1
