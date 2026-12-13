@@ -1,8 +1,18 @@
-# LLM-augmented semantic representations for sample-efficient intent classification
+# Leveraging frozen LLMs for sample-efficient text classification
 
-**A reproducible applied ML case study on BANKING77** — frozen Qwen descriptions, sentence embeddings, and classical multinomial logistic regression.
+![CPU tests](https://github.com/kkaratapanis/llm-semantic-intent-classification/actions/workflows/tests.yml/badge.svg)
 
-How much does an LLM-generated representation improve classification when labeled examples are scarce? Instead of fine-tuning an LLM or asking it to predict the intent, this project uses a frozen instruction model to describe each input, then learns a small supervised classifier from the original and transformed representations.
+**Applied ML case study: BANKING77 · Python · PyTorch · scikit-learn · Hugging Face Transformers**
+
+Improve customer-intent classification when labeled data are scarce, without fine-tuning an LLM. A frozen Qwen3-4B model generates short semantic descriptions; a frozen MiniLM encoder converts each query and description into features; small multinomial logistic regressions learn the intents. Semantic features can be cached and reused when retraining the supervised heads.
+
+| 91.21% | +3.32 pp | 12/12 | 0 |
+|:---:|:---:|:---:|:---:|
+| Best mean official-test accuracy (30-shot fusion) | Joint-model gain over tuned MiniLM (5-shot) | Joint model beats tuned MiniLM across configurations | Neural-network parameters updated |
+
+**Try it:** [Live interactive demo instructions](docs/demo.md) · [Results](#results-at-a-glance) · [Reproduction](#reproduce-or-inspect)
+
+The joint model reaches 89.76% at 20 labels per class, versus 89.58% for raw MiniLM at 30: comparable observed performance with one-third fewer labels. This is a descriptive, benchmark-specific result, not a guaranteed labeling reduction. Qwen adds inference cost; the savings are in task-specific neural training and potentially labeling, not total compute.
 
 ## Results at a glance
 
@@ -20,6 +30,21 @@ On the official 3,080-example BANKING77 test split, the primary joint representa
 | 30 | 2,310 | 82.52 | 89.58 | 88.78 | 91.02 | **91.21** | +1.44 |
 
 The joint model at 20 shots (89.76%) is slightly above the raw-embedding baseline at 30 shots (89.58%) in observed mean accuracy, using one-third fewer labeled examples. This is a descriptive comparison, not proof of statistical equivalence or a universal reduction in labeling requirements. The largest gain occurs in the 5-shot regime. The improvements do not decrease strictly monotonically.
+
+## Interactive demonstration
+
+Inspect real top-three predictions from the frozen-encoder baseline and, on GPU, the joint and probability-fusion models. The demo also displays the actual generated description and observed per-request processing times. It uses the frozen training subsets and hyperparameters; it does not fit or tune on the official test set.
+
+After cloning this repository and installing an appropriate PyTorch build:
+
+```bash
+pip install -r requirements-demo.txt
+python -m semantic_intent.demo --mode raw       # CPU-friendly, no Qwen
+# On a CUDA GPU (T4 or better):
+python -m semantic_intent.demo --mode hybrid    # Full semantic augmentation
+```
+
+The [Colab notebook](notebooks/demo_colab.ipynb) is a one-cell alternative once the repository is public. The default uses 10 labeled examples per class (770 total) and seed 42. No static or invented prediction scores are displayed. See [demo instructions](docs/demo.md) for setup, cache reuse and privacy. Fresh end-to-end model inference in this refactored demo still needs verification; unit tests and local UI construction pass.
 
 ## Architecture
 
@@ -97,7 +122,9 @@ protocol/           frozen experiment and exact row-ID manifests
 results/            original exported development and official test metrics
 figures/            plot derived from archived official test results
 docs/               benchmark context, experimental notes and attribution
-tests/              CPU-only verification and mathematical smoke tests
+tests/              CPU-only verification, mathematical and demo logic tests
+notebooks/          one-cell portable Colab demonstration
+docs/demo.md        live demo setup and operating instructions
 ```
 
 ## Data and attribution
