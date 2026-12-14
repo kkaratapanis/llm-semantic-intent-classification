@@ -29,7 +29,7 @@ The app prints one real smoke prediction, then provides a local Gradio URL. Use 
 
 ## Colab
 
-[Open the one-cell demonstration in Google Colab](https://colab.research.google.com/github/kkaratapanis/llm-semantic-intent-classification/blob/main/notebooks/demo_colab.ipynb). The single cell automatically chooses the baseline on CPU or hybrid mode on a CUDA GPU. Use Runtime > Change runtime type to select a GPU for the full demo. The notebook downloads the repository and model dependencies. A private repository requires authorized access; do not put GitHub tokens into notebooks.
+[Open the one-cell demonstration in Google Colab](https://colab.research.google.com/github/kkaratapanis/llm-semantic-intent-classification/blob/main/notebooks/demo_colab.ipynb). The single cell automatically chooses the baseline on CPU or hybrid mode on a CUDA GPU. Use Runtime > Change runtime type to select a GPU for the full demo. The notebook downloads the project and model dependencies automatically. No repository credentials are required.
 
 The Colab demo requests a temporary, password-protected Gradio share link. The cell prints the credentials. The URL is reachable from the internet while the session runs; share it only with intended viewers and stop the runtime when finished. This is not permanent hosting. For local execution, sharing is disabled unless explicitly requested with `--share`. The app does not write live queries or descriptions to its training feature caches. Gradio may still hold request data temporarily; only enter fictional queries.
 
