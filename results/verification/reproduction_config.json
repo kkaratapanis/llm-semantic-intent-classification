@@ -1,0 +1,9 @@
+{
+  "status": "complete",
+  "historical_train_cache": true,
+  "historical_test_cache": true,
+  "sklearn": "1.6.1",
+  "torch": "2.14.1+cu130",
+  "protocol_sha256": "eadbbabba400cbfc529a647774856cfe75c9b2c163ba4e48b440062f64439ac5",
+  "note": "Separate reproduction; never overwrite archived observations."
+}

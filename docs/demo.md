@@ -29,7 +29,7 @@ The app prints one real smoke prediction, then provides a local Gradio URL. Use 
 
 ## Colab
 
-When the GitHub repository is public, open [notebooks/demo_colab.ipynb](../notebooks/demo_colab.ipynb) in Google Colab. The single cell automatically chooses the baseline on CPU or hybrid mode on a CUDA GPU. Use Runtime > Change runtime type to select a GPU for the full demo. The notebook downloads the repository and model dependencies. A private repository requires authorized access; do not put GitHub tokens into notebooks.
+[Open the one-cell demonstration in Google Colab](https://colab.research.google.com/github/kkaratapanis/llm-semantic-intent-classification/blob/main/notebooks/demo_colab.ipynb). The single cell automatically chooses the baseline on CPU or hybrid mode on a CUDA GPU. Use Runtime > Change runtime type to select a GPU for the full demo. The notebook downloads the repository and model dependencies. A private repository requires authorized access; do not put GitHub tokens into notebooks.
 
 The Colab demo requests a temporary, password-protected Gradio share link. The cell prints the credentials. The URL is reachable from the internet while the session runs; share it only with intended viewers and stop the runtime when finished. This is not permanent hosting. For local execution, sharing is disabled unless explicitly requested with `--share`. The app does not write live queries or descriptions to its training feature caches. Gradio may still hold request data temporarily; only enter fictional queries.
 
@@ -44,4 +44,4 @@ Model scores are not calibrated guarantees, and this is not a banking service. T
 
 ## Validation status
 
-The original official experiment is complete; `python -m semantic_intent verify` audits the archived results. The portable demo's mathematical and input-validation unit tests pass locally and both UI modes have been constructed using synthetic test features. Fresh live MiniLM and Qwen inference in this refactor remains to be verified on a compatible runtime. There is no always-on deployment yet.
+The original official experiment is complete; `python -m semantic_intent verify` audits the archived results. The portable demo's mathematical and input-validation unit tests pass locally and both UI modes have been constructed using synthetic test features. Live MiniLM and Qwen inference was verified on an NVIDIA L4 with hash-verified historical training embeddings. All three classifiers correctly identified an authored fictional ATM-fee query as `cash_withdrawal_charge`. The saved output confirms the prediction smoke test, but not the subsequent Gradio share-server launch. The complete historical-feature replay also reproduced all 60 official-full accuracy scores exactly; see [verification results](../results/verification/verification_report.json). Full regeneration of the benchmark features has not been rerun in the refactor. There is no always-on deployment yet.

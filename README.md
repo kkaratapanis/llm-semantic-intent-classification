@@ -1,6 +1,6 @@
 # Leveraging frozen LLMs for sample-efficient text classification
 
-![CPU tests](https://github.com/kkaratapanis/llm-semantic-intent-classification/actions/workflows/tests.yml/badge.svg)
+[![CPU tests](https://github.com/kkaratapanis/llm-semantic-intent-classification/actions/workflows/tests.yml/badge.svg)](https://github.com/kkaratapanis/llm-semantic-intent-classification/actions/workflows/tests.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE) [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/kkaratapanis/llm-semantic-intent-classification/blob/main/notebooks/demo_colab.ipynb)
 
 **Applied ML case study: BANKING77 · Python · PyTorch · scikit-learn · Hugging Face Transformers**
 
@@ -10,7 +10,9 @@ Improve customer-intent classification when labeled data are scarce, without fin
 |:---:|:---:|:---:|:---:|
 | Best mean official-test accuracy (30-shot fusion) | Joint-model gain over tuned MiniLM (5-shot) | Joint model beats tuned MiniLM across configurations | Neural-network parameters updated |
 
-**Try it:** [Live interactive demo instructions](docs/demo.md) · [Results](#results-at-a-glance) · [Reproduction](#reproduce-or-inspect)
+**Try it:** [Open demo in Colab](https://colab.research.google.com/github/kkaratapanis/llm-semantic-intent-classification/blob/main/notebooks/demo_colab.ipynb) · [Local demo instructions](docs/demo.md) · [Results](#results-at-a-glance) · [Reproduction](#reproduce-or-inspect)
+
+**Verified reproduction:** all 60 official-test accuracy scores reproduced exactly using the hash-verified historical embeddings (maximum discrepancy 0.00 percentage points; all final models converged). A fresh live GPU prediction using pinned Qwen and MiniLM also succeeded. See the [verification report](results/verification/verification_report.json) and [per-run accuracy comparison](results/verification/accuracy_comparison.csv).
 
 The joint model reaches 89.76% at 20 labels per class, versus 89.58% for raw MiniLM at 30: comparable observed performance with one-third fewer labels. This is a descriptive, benchmark-specific result, not a guaranteed labeling reduction. Qwen adds inference cost; the savings are in task-specific neural training and potentially labeling, not total compute.
 
@@ -44,7 +46,9 @@ python -m semantic_intent.demo --mode raw       # CPU-friendly, no Qwen
 python -m semantic_intent.demo --mode hybrid    # Full semantic augmentation
 ```
 
-The [Colab notebook](notebooks/demo_colab.ipynb) is a one-cell alternative once the repository is public. The default uses 10 labeled examples per class (770 total) and seed 42. No static or invented prediction scores are displayed. See [demo instructions](docs/demo.md) for setup, cache reuse and privacy. Fresh end-to-end model inference in this refactored demo still needs verification; unit tests and local UI construction pass.
+The [one-cell Colab demo](https://colab.research.google.com/github/kkaratapanis/llm-semantic-intent-classification/blob/main/notebooks/demo_colab.ipynb) is a runnable alternative to local installation. Select CPU for the MiniLM baseline or a CUDA GPU for the hybrid. The default uses 10 labeled examples per class (770 total) and seed 42. No static or invented prediction scores are displayed. See [demo instructions](docs/demo.md) for setup, cache reuse and privacy.
+
+The portable demo passed a fresh live-prediction smoke test on an NVIDIA L4 using the original verified training embeddings. For an authored fictional ATM-fee query, the raw, joint and fusion classifiers all predicted `cash_withdrawal_charge` (model scores 89.6%, 86.0% and 84.0%, respectively). This checks live inference, not general accuracy or calibration; the archived benchmark remains the evidence for performance. The temporary Gradio server launch was not confirmed in the saved output. There is no permanent hosted service.
 
 ## Architecture
 
@@ -94,7 +98,7 @@ pip install -r requirements-models.txt
 python -m semantic_intent reproduce --work-dir work
 ```
 
-The runner downloads the official CSV files and verifies their checksums. It creates resumable description caches and embeddings, then evaluates the frozen parameters. A GPU with sufficient memory for the 4B-parameter FP16 model is recommended (T4 or better). No access to the original private notebooks or Drive is required for a fresh run. The original experiment used historical cached descriptions from a floating model revision for its first 2,766 examples; a fresh regeneration uses the later pinned revision throughout and can yield different outputs. Hardware, library versions and batching may also affect results. The portable refactor is locally smoke-tested, not yet independently GPU-replayed.
+The runner downloads the official CSV files and verifies their checksums. It creates resumable description caches and embeddings, then evaluates the frozen parameters. A GPU with sufficient memory for the 4B-parameter FP16 model is recommended (T4 or better). No access to the original private notebooks or Drive is required for a fresh run. The original experiment used historical cached descriptions from a floating model revision for its first 2,766 examples; a fresh regeneration uses the later pinned revision throughout and can yield different outputs. Hardware, library versions and batching may also affect results. The portable implementation has passed automated CPU tests and a complete historical-feature replay in Colab: 12 training configurations, 60 official test evaluations and 180 metric rows including both sensitivity subsets. Every official-full accuracy matched the original exactly. This validates the refactored classifier and scoring pipeline against the saved embeddings, not a fresh regeneration of all training/test descriptions.
 
 For exact-feature replay by someone who has the original privately retained artifacts, use the optional hash-verified cache paths. This avoids Qwen inference entirely and permits CPU execution (PyTorch still required):
 
@@ -129,4 +133,4 @@ docs/demo.md        live demo setup and operating instructions
 
 ## Data and attribution
 
-The original dataset is [BANKING77, PolyAI](https://huggingface.co/datasets/PolyAI/banking77), declared CC BY 4.0. Please cite Casanueva et al., [Efficient Intent Detection with Dual Sentence Encoders](https://arxiv.org/abs/2003.04807), 2020. The runner downloads the original CSVs from the [upstream repository](https://github.com/PolyAI-LDN/task-specific-datasets/tree/master/banking_data). The distribution includes only code, row-index manifests and aggregate/per-run results; it contains no raw dataset, generated customer text, trained weights, original Kaggle data or restricted competition artifacts. The upstream datasets and models retain their own licenses. A code license should be selected by the repository owner before public release.
+The original dataset is [BANKING77, PolyAI](https://huggingface.co/datasets/PolyAI/banking77), declared CC BY 4.0. Please cite Casanueva et al., [Efficient Intent Detection with Dual Sentence Encoders](https://arxiv.org/abs/2003.04807), 2020. The runner downloads the original CSVs from the [upstream repository](https://github.com/PolyAI-LDN/task-specific-datasets/tree/master/banking_data). The distribution includes only code, row-index manifests and aggregate/per-run results; it contains no raw dataset, generated customer text, trained weights, original Kaggle data or restricted competition artifacts. The upstream datasets and models retain their own licenses. The original project code is distributed under the [MIT license](LICENSE); that license does not relicense BANKING77, model weights or other third-party materials.

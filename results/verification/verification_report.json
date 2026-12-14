@@ -1,0 +1,10 @@
+{
+  "status": "complete",
+  "archive_sha256": "ec58e36cfd20cba4310fc9fbdea375cb96ea872a3e15160321ba8bf504ef5b9a",
+  "replayed_metric_rows": 180,
+  "official_evaluations": 60,
+  "max_abs_accuracy_delta_pp": 0.0,
+  "exact_accuracy_matches": 60,
+  "all_replayed_models_converged": true,
+  "note": "Historical-feature replay, no fresh full-dataset feature regeneration."
+}
